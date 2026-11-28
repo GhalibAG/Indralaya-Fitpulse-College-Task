@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { TOUR_CHAPTERS } from "@/data/fithubData";
 
-const TOTAL_DURATION = 180; // 03:00
+const TOTAL_DURATION = 25; // 00:25 (5s per chapter)
 
 function formatTime(sec: number) {
   const m = Math.floor(sec / 60);
@@ -22,7 +22,7 @@ function VirtualTourContent() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [currentTime, setCurrentTime] = useState(
-    initialChapterParam ? initialChapter.startSec : 15
+    initialChapterParam ? initialChapter.startSec : 0
   );
   const playerContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -35,13 +35,14 @@ function VirtualTourContent() {
     if (!isPlaying) return;
     const interval = setInterval(() => {
       setCurrentTime((prev) => {
-        if (prev + 1 >= TOTAL_DURATION) {
+        const next = Number((prev + 0.1).toFixed(1));
+        if (next >= TOTAL_DURATION) {
           setIsPlaying(false);
           return 0;
         }
-        return prev + 1;
+        return next;
       });
-    }, 1000);
+    }, 100);
     return () => clearInterval(interval);
   }, [isPlaying]);
 
@@ -109,13 +110,23 @@ function VirtualTourContent() {
             ref={playerContainerRef}
             className="relative aspect-video w-full bg-[#141414] border border-[#242424] rounded-[4px] overflow-hidden group"
           >
-            <img
-              src={activeChapter.image}
-              alt={activeChapter.title}
-              className={`w-full h-full object-cover object-center transition-transform duration-700 ${
-                isPlaying ? "animate-ken-burns" : "group-hover:scale-[1.02]"
-              }`}
-            />
+            {TOUR_CHAPTERS.map((chapter) => {
+              const isCurrent = chapter.id === activeChapter.id;
+              return (
+                <img
+                  key={chapter.id}
+                  src={chapter.image}
+                  alt={chapter.title}
+                  className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ${
+                    isCurrent ? "opacity-100" : "opacity-0 pointer-events-none"
+                  } ${
+                    isCurrent && isPlaying
+                      ? "animate-ken-burns"
+                      : "group-hover:scale-[1.02]"
+                  }`}
+                />
+              );
+            })}
             <div className="absolute inset-0 bg-[#0a0a0a]/40 flex items-center justify-center">
               <button
                 type="button"

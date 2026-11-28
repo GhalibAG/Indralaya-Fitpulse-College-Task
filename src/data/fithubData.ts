@@ -92,7 +92,7 @@ export const ZONES: ZoneItem[] = [
     shortSubtitle: "Treadmill, Sepeda & Rower",
     description:
       "Deretan treadmill elektrik, sepeda statis, dan rowing machine dengan pemantau detak jantung untuk daya tahan jantung.",
-    image: "/assets/images/hero-gym.png",
+    image: "/assets/images/eq-treadmill.jpg",
     tourChapterId: "03",
     highlights: [
       "Treadmill elektrik berlayar LED",
@@ -110,7 +110,7 @@ export const ZONES: ZoneItem[] = [
     shortSubtitle: "Matras, Mobility & Core",
     description:
       "Ruang lantai empuk dengan matras, foam roller, dan resistance band untuk pemanasan, pendinginan, dan kelas mobilitas.",
-    image: "/assets/images/barbell-atmosphere.png",
+    image: "/assets/images/zone-stretching.jpg",
     tourChapterId: "04",
     highlights: [
       "Matras latihan & yoga",
@@ -128,7 +128,7 @@ export const ZONES: ZoneItem[] = [
     shortSubtitle: "Lat Pulldown, Leg Press & Cable",
     description:
       "Mesin beban terpandu yang ramah pemula untuk melatih otot punggung, kaki, dan dada dengan jalur gerak stabil.",
-    image: "/assets/images/studio-main.png",
+    image: "/assets/images/eq-lat-pulldown.jpg",
     tourChapterId: "02",
     highlights: [
       "Leg Press 45° & Leg Extension",
@@ -145,9 +145,9 @@ export const TOUR_CHAPTERS: TourChapter[] = [
     id: "01",
     number: "01",
     title: "01 Pintu Masuk",
-    timeRange: "00:00 – 00:35",
+    timeRange: "00:00 – 00:05",
     startSec: 0,
-    endSec: 35,
+    endSec: 5,
     caption:
       "01 Pintu Masuk — Pindai kartu mahasiswa di meja resepsionis untuk akses cepat dan peminjaman loker harian.",
     image: "/assets/images/virtual-tour-preview.png",
@@ -156,9 +156,9 @@ export const TOUR_CHAPTERS: TourChapter[] = [
     id: "02",
     number: "02",
     title: "02 Beban Bebas",
-    timeRange: "00:35 – 01:20",
-    startSec: 35,
-    endSec: 80,
+    timeRange: "00:05 – 00:10",
+    startSec: 5,
+    endSec: 10,
     caption:
       "02 Beban Bebas — Area dumbbell 2–40 kg, barbell Olimpiade, dan power rack dengan lantai karet peredam benturan.",
     image: "/assets/images/zone-freeweights.png",
@@ -167,34 +167,34 @@ export const TOUR_CHAPTERS: TourChapter[] = [
     id: "03",
     number: "03",
     title: "03 Kardio",
-    timeRange: "01:20 – 02:00",
-    startSec: 80,
-    endSec: 120,
+    timeRange: "00:10 – 00:15",
+    startSec: 10,
+    endSec: 15,
     caption:
       "03 Kardio — Deretan treadmill elektrik, sepeda statis, dan rowing machine menghadap jendela sirkulasi udara.",
-    image: "/assets/images/hero-gym.png",
+    image: "/assets/images/eq-treadmill.jpg",
   },
   {
     id: "04",
     number: "04",
     title: "04 Stretching",
-    timeRange: "02:00 – 02:35",
-    startSec: 120,
-    endSec: 155,
+    timeRange: "00:15 – 00:20",
+    startSec: 15,
+    endSec: 20,
     caption:
       "04 Stretching — Zona matras, mobilitas sendi, dan latihan inti tubuh sebelum maupun sesudah sesi utama.",
-    image: "/assets/images/barbell-atmosphere.png",
+    image: "/assets/images/zone-stretching.jpg",
   },
   {
     id: "05",
     number: "05",
     title: "05 Ruang Ganti",
-    timeRange: "02:35 – 03:00",
-    startSec: 155,
-    endSec: 180,
+    timeRange: "00:20 – 00:25",
+    startSec: 20,
+    endSec: 25,
     caption:
       "05 Ruang Ganti — Loker harian berkunci, bilik bilas bersih, serta stasiun pengisian botol air minum gratis.",
-    image: "/assets/images/studio-main.png",
+    image: "/assets/images/tour-locker-room.jpg",
   },
 ];
 
@@ -244,7 +244,7 @@ export const EQUIPMENT_LIST: EquipmentItem[] = [
     description:
       "Dorongan kaki terpandu dengan sandaran punggung yang stabil.",
     meta: "Level pemula | 3 set",
-    image: null,
+    image: "/assets/images/eq-leg-press.jpg",
     steps: [
       "Duduk menempel rapat pada sandaran dan posisikan kaki selebar bahu di pelat.",
       "Buka tuas pengaman samping sebelum menekuk lutut perlahan.",
@@ -262,7 +262,7 @@ export const EQUIPMENT_LIST: EquipmentItem[] = [
     description:
       "Rak pengaman tinggi yang dapat disesuaikan untuk latihan squat.",
     meta: "Level menengah | 4 set",
-    image: null,
+    image: "/assets/images/eq-squat-rack.jpg",
     steps: [
       "Atur kait barbell setinggi dada atas dan palang pengaman setinggi pinggul.",
       "Letakkan barbell di otot punggung atas, bukan di tulang leher.",
@@ -280,7 +280,7 @@ export const EQUIPMENT_LIST: EquipmentItem[] = [
     description:
       "Tarik palang ke dada atas untuk memperbaiki postur duduk.",
     meta: "Level pemula | 3 set",
-    image: null,
+    image: "/assets/images/eq-lat-pulldown.jpg",
     steps: [
       "Sesuaikan bantalan paha agar tubuh tidak terangkat saat menarik beban.",
       "Genggam palang lebih lebar dari bahu dan condongkan badan sedikit ke belakang.",
@@ -298,7 +298,7 @@ export const EQUIPMENT_LIST: EquipmentItem[] = [
     description:
       "Gerakan tarik horizontal dengan ketegangan kabel konstan.",
     meta: "Level pemula | 3 set",
-    image: "/assets/images/eq-bench-press.png",
+    image: "/assets/images/eq-cable-row.jpg",
     steps: [
       "Duduk tegak dengan lutut sedikit menekuk dan kaki menapak di pijakan.",
       "Tarik pegangan kabel ke arah perut bagian bawah sambil menjaga punggung lurus.",
@@ -316,7 +316,7 @@ export const EQUIPMENT_LIST: EquipmentItem[] = [
     description:
       "Atur kecepatan dan tanjakan untuk jalan cepat maupun interval.",
     meta: "Semua level | 20 menit",
-    image: null,
+    image: "/assets/images/eq-treadmill.jpg",
     steps: [
       "Pasang klip pengaman (safety key) pada baju sebelum menekan tombol Start.",
       "Mulai dengan jalan santai 3–5 menit sebagai pemanasan.",
@@ -334,7 +334,7 @@ export const EQUIPMENT_LIST: EquipmentItem[] = [
     description:
       "Melatih kaki, inti tubuh, dan punggung dengan beban sendi rendah.",
     meta: "Level pemula | 15 menit",
-    image: null,
+    image: "/assets/images/eq-rowing-machine.jpg",
     steps: [
       "Ikat tali pijakan kaki dengan pas dan pegang handle dengan santai.",
       "Dorong kuat menggunakan kaki terlebih dahulu, baru tarik handle ke dada bawah.",
