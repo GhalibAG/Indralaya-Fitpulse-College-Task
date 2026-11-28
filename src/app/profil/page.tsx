@@ -24,7 +24,7 @@ export default function ProfilPage() {
           <div className="relative h-[320px] sm:h-[420px] w-full overflow-hidden">
             <img
               src="/assets/images/studio-main.png"
-              alt="Area latihan utama Indralaya FitHub"
+              alt="Area latihan utama Indralaya FitPulse"
               className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
             />
             <div
@@ -47,7 +47,7 @@ export default function ProfilPage() {
           </h1>
 
           <p className="text-[16px] leading-[26px] text-[#8c8c8c] max-w-[620px]">
-            Indralaya FitHub hadir sebagai ruang kebugaran resmi Universitas
+            Indralaya FitPulse hadir sebagai ruang kebugaran resmi Universitas
             Sriwijaya yang memadukan standar alat profesional dengan
             pendampingan ramah bagi mahasiswa baru. Fokus kami adalah membangun
             kebiasaan gerak yang aman dan terukur.
