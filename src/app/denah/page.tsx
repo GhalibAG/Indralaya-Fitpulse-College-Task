@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ZONES } from "@/data/fithubData";
+import { useFitHubData } from "@/lib/fithubStore";
 
 export default function DenahPage() {
-  const [selectedId, setSelectedId] = useState<string>(ZONES[0].id);
-  const selectedZone = ZONES.find((z) => z.id === selectedId) ?? ZONES[0];
+  const { data } = useFitHubData();
+  const zones = data.zones;
+  const [selectedId, setSelectedId] = useState<string>(zones[0]?.id ?? "");
+  const selectedZone = zones.find((z) => z.id === selectedId) ?? zones[0];
 
   return (
     <div className="w-full max-w-[1280px] mx-auto px-6 py-12 pb-24 flex flex-col gap-8">
@@ -29,7 +31,7 @@ export default function DenahPage() {
           className="lg:col-span-8 bg-[#141414] border border-[#242424] rounded-[4px] p-6"
         >
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-            {ZONES.map((zone) => {
+            {zones.map((zone) => {
               const isSelected = zone.id === selectedZone.id;
               return (
                 <button

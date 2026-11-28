@@ -1,11 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import {
-  SCHEDULE_BY_DAY,
-  SCHEDULE_DAYS,
-  type ScheduleDay,
-} from "@/data/fithubData";
+import { SCHEDULE_DAYS, type ScheduleDay } from "@/data/fithubData";
+import { useFitHubData } from "@/lib/fithubStore";
 
 const ZONE_OPTIONS = [
   "Semua Zona",
@@ -16,10 +13,11 @@ const ZONE_OPTIONS = [
 ] as const;
 
 export default function JadwalPage() {
+  const { data } = useFitHubData();
   const [selectedDay, setSelectedDay] = useState<ScheduleDay>("Senin");
   const [selectedZone, setSelectedZone] = useState<string>("Semua Zona");
 
-  const daySlots = SCHEDULE_BY_DAY[selectedDay];
+  const daySlots = data.scheduleByDay[selectedDay];
   const visibleSlots =
     selectedZone === "Semua Zona"
       ? daySlots

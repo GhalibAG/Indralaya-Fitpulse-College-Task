@@ -9,6 +9,12 @@ export default function Footer() {
         </p>
         <div className="flex items-center gap-6">
           <Link
+            href="/admin"
+            className="text-[13px] leading-[18px] font-medium text-[#8c8c8c] hover:text-[#d4ff00] transition-colors duration-200"
+          >
+            Admin
+          </Link>
+          <Link
             href="/paket"
             className="text-[13px] leading-[18px] font-medium text-[#8c8c8c] hover:text-[#d4ff00] transition-colors duration-200"
           >

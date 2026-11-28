@@ -1,16 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { MEMBERSHIP_PACKAGES } from "@/data/fithubData";
+import { useFitHubData } from "@/lib/fithubStore";
 
 export default function PaketPage() {
+  const { data } = useFitHubData();
+  const packages = data.packages;
   const [selectedPkgId, setSelectedPkgId] = useState<string>("paket-b");
   const activePkg =
-    MEMBERSHIP_PACKAGES.find((p) => p.id === selectedPkgId) ??
-    MEMBERSHIP_PACKAGES[1];
+    packages.find((p) => p.id === selectedPkgId) ?? packages[0];
 
-  const whatsappHref = `https://wa.me/6281200000000?text=${encodeURIComponent(
-    activePkg.waMessage
+  const whatsappHref = `https://wa.me/${data.whatsappNumber}?text=${encodeURIComponent(
+    activePkg?.waMessage ?? "Halo pengelola Sriwijaya FitHub."
   )}`;
 
   return (
@@ -33,7 +34,7 @@ export default function PaketPage() {
         aria-label="Pilihan paket keanggotaan"
         className="grid grid-cols-1 md:grid-cols-3 gap-6"
       >
-        {MEMBERSHIP_PACKAGES.map((pkg) => {
+        {packages.map((pkg) => {
           const isSelected = pkg.id === selectedPkgId;
           const isHighlighted = pkg.recommended || isSelected;
 
@@ -134,8 +135,7 @@ export default function PaketPage() {
               Daftar atau Tanya Jadwal
             </h2>
             <p className="text-[14px] leading-[22px] text-[#8c8c8c]">
-              Jam buka: Senin – Sabtu, 06:30 – 21:00 WIB. Pendaftaran langsung
-              di meja resepsionis dengan menunjukkan KTM.
+              {data.openingHoursNote}
             </p>
           </div>
 

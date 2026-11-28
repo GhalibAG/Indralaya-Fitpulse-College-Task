@@ -2,23 +2,21 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import {
-  EQUIPMENT_LIST,
-  type EquipmentItem,
-  type MuscleGroup,
-} from "@/data/fithubData";
+import { type EquipmentItem, type MuscleGroup } from "@/data/fithubData";
+import { useFitHubData } from "@/lib/fithubStore";
 
 const FILTERS: MuscleGroup[] = ["Semua", "Dada", "Kaki", "Punggung", "Kardio"];
 
 export default function AlatPage() {
+  const { data } = useFitHubData();
   const [activeFilter, setActiveFilter] = useState<MuscleGroup>("Semua");
   const [selectedEquipment, setSelectedEquipment] =
     useState<EquipmentItem | null>(null);
 
   const filteredItems =
     activeFilter === "Semua"
-      ? EQUIPMENT_LIST
-      : EQUIPMENT_LIST.filter((item) => item.category === activeFilter);
+      ? data.equipment
+      : data.equipment.filter((item) => item.category === activeFilter);
 
   return (
     <div className="w-full max-w-[1280px] mx-auto px-6 py-12 flex flex-col gap-8">
