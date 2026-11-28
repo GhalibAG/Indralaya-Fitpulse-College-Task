@@ -30,14 +30,14 @@ export default function Navbar() {
           <span className="size-7 rounded-[2px] bg-[#d4ff00] flex items-center justify-center transition-all duration-200 group-hover:scale-105 group-hover:shadow-[0_0_16px_rgba(212,255,0,0.4)]">
             <img
               src="/assets/icons/logo-dumbbell.svg"
-              alt="Sriwijaya FitHub"
+              alt="Indralaya FitHub"
               width={16}
               height={16}
               className="size-4"
             />
           </span>
           <span className="font-semibold text-[16px] leading-[22px] tracking-[-0.4px] uppercase text-white transition-colors group-hover:text-[#d4ff00]">
-            SRIWIJAYA FITHUB
+            INDRALAYA FITHUB
           </span>
         </Link>
 

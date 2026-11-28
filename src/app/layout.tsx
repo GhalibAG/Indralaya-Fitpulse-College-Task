@@ -12,7 +12,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Sriwijaya FitHub — Pusat Kebugaran Universitas Sriwijaya",
+  title: "Indralaya FitHub — Pusat Kebugaran Universitas Sriwijaya",
   description:
     "Fasilitas latihan kekuatan dan kardio di lingkungan Universitas Sriwijaya. Dirancang untuk mahasiswa baru maupun atlet kampus agar berlatih terarah, aman, dan konsisten.",
 };

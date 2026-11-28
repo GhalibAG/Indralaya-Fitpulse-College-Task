@@ -52,7 +52,7 @@ export default function HomePage() {
       <section className="relative w-full min-h-[540px] flex items-center overflow-hidden bg-[#0a0a0a] border-b border-[#242424]">
         <img
           src="/assets/images/hero-gym.png"
-          alt="Interior studio kebugaran Sriwijaya FitHub dengan rak beban dan peralatan latihan"
+          alt="Interior studio kebugaran Indralaya FitHub dengan rak beban dan peralatan latihan"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-80"
         />
         <div
@@ -184,7 +184,7 @@ export default function HomePage() {
       <section className="group relative w-full h-[256px] border-t border-[#242424] overflow-hidden">
         <img
           src="/assets/images/barbell-atmosphere.png"
-          alt="Barbel Olimpiade di lantai studio Sriwijaya FitHub"
+          alt="Barbel Olimpiade di lantai studio Indralaya FitHub"
           className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
         />
         <div

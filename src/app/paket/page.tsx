@@ -11,7 +11,7 @@ export default function PaketPage() {
     packages.find((p) => p.id === selectedPkgId) ?? packages[0];
 
   const whatsappHref = `https://wa.me/${data.whatsappNumber}?text=${encodeURIComponent(
-    activePkg?.waMessage ?? "Halo pengelola Sriwijaya FitHub."
+    activePkg?.waMessage ?? "Halo pengelola Indralaya FitHub."
   )}`;
 
   return (
@@ -36,7 +36,7 @@ export default function PaketPage() {
       >
         {packages.map((pkg) => {
           const isSelected = pkg.id === selectedPkgId;
-          const isHighlighted = pkg.recommended || isSelected;
+          const isHighlighted = isSelected;
 
           return (
             <article
@@ -103,7 +103,7 @@ export default function PaketPage() {
         <div className="lg:col-span-6 bg-[#141414] border border-[#242424] rounded-[4px] p-5 flex flex-col justify-between gap-4">
           <div className="relative h-[208px] w-full rounded-[2px] border border-[#242424] overflow-hidden bg-[#0a0a0a]">
             <iframe
-              title="Peta lokasi Sriwijaya FitHub"
+              title="Peta lokasi Indralaya FitHub"
               src="https://www.google.com/maps?q=Universitas+Sriwijaya+Indralaya&output=embed"
               className="w-full h-full border-0 opacity-85 grayscale invert contrast-90"
               loading="lazy"

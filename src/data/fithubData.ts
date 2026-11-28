@@ -592,7 +592,7 @@ export const MEMBERSHIP_PACKAGES: MembershipPackage[] = [
       "Peminjaman loker harian gratis",
     ],
     waMessage:
-      "Halo pengelola Sriwijaya FitHub, saya ingin mendaftar Paket A (Harian - Rp 15.000/hari).",
+      "Halo pengelola Indralaya FitHub, saya ingin mendaftar Paket A (Harian - Rp 15.000/hari).",
   },
   {
     id: "paket-b",
@@ -607,7 +607,7 @@ export const MEMBERSHIP_PACKAGES: MembershipPackage[] = [
       "Akses kelas mobilitas mingguan",
     ],
     waMessage:
-      "Halo pengelola Sriwijaya FitHub, saya mahasiswa Unsri dan ingin mendaftar Paket B (Rp 95.000/bulan).",
+      "Halo pengelola Indralaya FitHub, saya mahasiswa Unsri dan ingin mendaftar Paket B (Rp 95.000/bulan).",
   },
   {
     id: "paket-c",
@@ -620,6 +620,6 @@ export const MEMBERSHIP_PACKAGES: MembershipPackage[] = [
       "Akses penuh seluruh jam buka",
     ],
     waMessage:
-      "Halo pengelola Sriwijaya FitHub, saya ingin mendaftar Paket C (Umum & Alumni - Rp 150.000/bulan).",
+      "Halo pengelola Indralaya FitHub, saya ingin mendaftar Paket C (Umum & Alumni - Rp 150.000/bulan).",
   },
 ];

@@ -51,7 +51,7 @@ export default function AudioNarrationButton() {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(
-        "Selamat datang di Sriwijaya FitHub, pusat kebugaran resmi Universitas Sriwijaya di Indralaya. Kami menghadirkan ruang latihan kekuatan, kardio, dan mobilitas yang aman, terstandar, serta ramah bagi mahasiswa baru maupun atlet kampus."
+        "Selamat datang di Indralaya FitHub, pusat kebugaran resmi Universitas Sriwijaya di Indralaya. Kami menghadirkan ruang latihan kekuatan, kardio, dan mobilitas yang aman, terstandar, serta ramah bagi mahasiswa baru maupun atlet kampus."
       );
       utterance.lang = "id-ID";
       utterance.rate = 0.98;

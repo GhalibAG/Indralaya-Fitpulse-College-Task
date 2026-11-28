@@ -87,7 +87,7 @@ export default function AdminPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "sriwijaya-fithub-data.json";
+    a.download = "indralaya-fithub-data.json";
     a.click();
     URL.revokeObjectURL(url);
     flash("File JSON berhasil diekspor.");
@@ -229,7 +229,7 @@ export default function AdminPage() {
             </span>
           </div>
           <h1 className="text-[32px] sm:text-[40px] font-bold tracking-[-1px] text-white">
-            Kelola Konten Sriwijaya FitHub
+            Kelola Konten Indralaya FitHub
           </h1>
         </div>
 

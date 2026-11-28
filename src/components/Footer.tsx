@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="w-full bg-[#141414] border-t border-[#242424] py-8">
       <div className="max-w-[1280px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-[12px] leading-4 text-[#8c8c8c] text-center sm:text-left">
-          © 2026 SRIWIJAYA FITHUB · PUSAT KEBUGARAN UNIVERSITAS SRIWIJAYA
+          © 2026 INDRALAYA FITHUB · PUSAT KEBUGARAN UNIVERSITAS SRIWIJAYA
         </p>
         <div className="flex items-center gap-6">
           <Link
