@@ -51,7 +51,7 @@ export default function HomePage() {
       {/* Section - Full-bleed Dark Hero */}
       <section className="relative w-full min-h-[540px] flex items-center overflow-hidden bg-[#0a0a0a] border-b border-[#242424]">
         <img
-          src="/assets/images/hero-gym.png"
+          src="/assets/images/hero-gym-hd.jpg"
           alt="Interior studio kebugaran Indralaya FitPulse dengan rak beban dan peralatan latihan"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-80"
         />
