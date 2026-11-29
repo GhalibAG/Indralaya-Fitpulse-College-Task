@@ -153,7 +153,7 @@ export default function AlatPage() {
           onClick={() => setSelectedEquipment(null)}
         >
           <div
-            className="w-full max-w-[540px] bg-[#141414] border border-[#242424] rounded-[4px] p-6 flex flex-col gap-5 shadow-2xl"
+            className="w-full max-w-[600px] max-h-[90vh] overflow-y-auto bg-[#141414] border border-[#242424] rounded-[4px] p-6 flex flex-col gap-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
@@ -180,6 +180,19 @@ export default function AlatPage() {
                 ✕
               </button>
             </div>
+
+            {(selectedEquipment.guideImage || selectedEquipment.image) && (
+              <div className="relative aspect-video w-full rounded-[2px] border border-[#242424] overflow-hidden bg-[#0a0a0a]">
+                <img
+                  src={selectedEquipment.guideImage ?? selectedEquipment.image ?? ""}
+                  alt={`Ilustrasi anatomi ${selectedEquipment.name}`}
+                  className="w-full h-full object-cover object-center"
+                />
+                <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-[2px] bg-[#0a0a0a]/85 border border-[#242424] text-[11px] font-semibold tracking-[0.8px] uppercase text-[#d4ff00]">
+                  Anatomi Otot & Organ Target
+                </span>
+              </div>
+            )}
 
             <div className="flex flex-col gap-2">
               <h3 className="text-[12px] font-semibold tracking-[1px] uppercase text-[#8c8c8c]">

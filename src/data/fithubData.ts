@@ -34,6 +34,7 @@ export interface EquipmentItem {
   description: string;
   meta: string;
   image: string | null;
+  guideImage?: string;
   steps: string[];
   safetyTip: string;
 }
@@ -209,6 +210,7 @@ export const EQUIPMENT_LIST: EquipmentItem[] = [
       "Latihan dorong beban bebas untuk kekuatan tubuh bagian atas.",
     meta: "Level pemula | 3 set",
     image: "/assets/images/eq-bench-press.png",
+    guideImage: "/assets/images/guides/guide-bench-press.jpg",
     steps: [
       "Berbaring rata di bangku dengan kedua kaki menapak kuat di lantai.",
       "Pegang barbell sedikit lebih lebar dari bahu dengan pergelangan tangan lurus.",
@@ -227,6 +229,7 @@ export const EQUIPMENT_LIST: EquipmentItem[] = [
       "Gerakan seimbang kiri dan kanan menggunakan bangku miring.",
     meta: "Level pemula | 3 set",
     image: "/assets/images/eq-dumbbell-press.png",
+    guideImage: "/assets/images/guides/guide-incline-dumbbell.jpg",
     steps: [
       "Atur sandaran bangku miring sekitar 30–45 derajat.",
       "Angkat dumbbell sejajar bahu dengan telapak tangan menghadap ke depan.",
@@ -245,6 +248,7 @@ export const EQUIPMENT_LIST: EquipmentItem[] = [
       "Dorongan kaki terpandu dengan sandaran punggung yang stabil.",
     meta: "Level pemula | 3 set",
     image: "/assets/images/eq-leg-press.jpg",
+    guideImage: "/assets/images/guides/guide-leg-press.jpg",
     steps: [
       "Duduk menempel rapat pada sandaran dan posisikan kaki selebar bahu di pelat.",
       "Buka tuas pengaman samping sebelum menekuk lutut perlahan.",
@@ -263,6 +267,7 @@ export const EQUIPMENT_LIST: EquipmentItem[] = [
       "Rak pengaman tinggi yang dapat disesuaikan untuk latihan squat.",
     meta: "Level menengah | 4 set",
     image: "/assets/images/eq-squat-rack.jpg",
+    guideImage: "/assets/images/guides/guide-squat-rack.jpg",
     steps: [
       "Atur kait barbell setinggi dada atas dan palang pengaman setinggi pinggul.",
       "Letakkan barbell di otot punggung atas, bukan di tulang leher.",
@@ -281,6 +286,7 @@ export const EQUIPMENT_LIST: EquipmentItem[] = [
       "Tarik palang ke dada atas untuk memperbaiki postur duduk.",
     meta: "Level pemula | 3 set",
     image: "/assets/images/eq-lat-pulldown.jpg",
+    guideImage: "/assets/images/guides/guide-lat-pulldown.jpg",
     steps: [
       "Sesuaikan bantalan paha agar tubuh tidak terangkat saat menarik beban.",
       "Genggam palang lebih lebar dari bahu dan condongkan badan sedikit ke belakang.",
@@ -299,6 +305,7 @@ export const EQUIPMENT_LIST: EquipmentItem[] = [
       "Gerakan tarik horizontal dengan ketegangan kabel konstan.",
     meta: "Level pemula | 3 set",
     image: "/assets/images/eq-cable-row.jpg",
+    guideImage: "/assets/images/guides/guide-cable-row.jpg",
     steps: [
       "Duduk tegak dengan lutut sedikit menekuk dan kaki menapak di pijakan.",
       "Tarik pegangan kabel ke arah perut bagian bawah sambil menjaga punggung lurus.",
@@ -317,6 +324,7 @@ export const EQUIPMENT_LIST: EquipmentItem[] = [
       "Atur kecepatan dan tanjakan untuk jalan cepat maupun interval.",
     meta: "Semua level | 20 menit",
     image: "/assets/images/eq-treadmill.jpg",
+    guideImage: "/assets/images/guides/guide-treadmill.jpg",
     steps: [
       "Pasang klip pengaman (safety key) pada baju sebelum menekan tombol Start.",
       "Mulai dengan jalan santai 3–5 menit sebagai pemanasan.",
@@ -335,6 +343,7 @@ export const EQUIPMENT_LIST: EquipmentItem[] = [
       "Melatih kaki, inti tubuh, dan punggung dengan beban sendi rendah.",
     meta: "Level pemula | 15 menit",
     image: "/assets/images/eq-rowing-machine.jpg",
+    guideImage: "/assets/images/guides/guide-rowing-machine.jpg",
     steps: [
       "Ikat tali pijakan kaki dengan pas dan pegang handle dengan santai.",
       "Dorong kuat menggunakan kaki terlebih dahulu, baru tarik handle ke dada bawah.",
