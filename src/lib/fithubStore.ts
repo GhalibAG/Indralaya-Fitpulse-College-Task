@@ -29,7 +29,7 @@ export const DEFAULT_SITE_DATA: FitHubSiteData = {
   equipment: EQUIPMENT_LIST,
   scheduleByDay: SCHEDULE_BY_DAY,
   packages: MEMBERSHIP_PACKAGES,
-  whatsappNumber: "6281200000000",
+  whatsappNumber: "628993372015",
   openingHoursNote:
     "Jam buka: Senin – Sabtu, 06:30 – 21:00 WIB. Pendaftaran langsung di meja resepsionis dengan menunjukkan KTM.",
 };
