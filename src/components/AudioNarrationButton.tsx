@@ -2,72 +2,75 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const TOTAL_SECONDS = 35;
+const DEFAULT_DURATION = 34; // ~33.7s
+
+function formatSeconds(sec: number) {
+  const safeSec = Number.isFinite(sec) && sec > 0 ? Math.ceil(sec) : 0;
+  const m = Math.floor(safeSec / 60);
+  const s = Math.floor(safeSec % 60);
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
 
 export default function AudioNarrationButton() {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [elapsed, setElapsed] = useState(0);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [duration, setDuration] = useState(DEFAULT_DURATION);
+  const [currentTime, setCurrentTime] = useState(0);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    if (!isPlaying) {
-      if (timerRef.current) clearInterval(timerRef.current);
-      return;
-    }
-
-    timerRef.current = setInterval(() => {
-      setElapsed((prev) => {
-        if (prev + 1 >= TOTAL_SECONDS) {
-          setIsPlaying(false);
-          return 0;
-        }
-        return prev + 1;
-      });
-    }, 1000);
-
+    const audio = audioRef.current;
     return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [isPlaying]);
-
-  useEffect(() => {
-    return () => {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+      if (audio) {
+        audio.pause();
       }
     };
   }, []);
 
   const handleToggle = () => {
-    if (isPlaying) {
-      setIsPlaying(false);
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      return;
-    }
+    const audio = audioRef.current;
+    if (!audio) return;
 
-    setIsPlaying(true);
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(
-        "Selamat datang di Indralaya FitPulse, pusat kebugaran resmi Universitas Sriwijaya di Indralaya. Kami menghadirkan ruang latihan kekuatan, kardio, dan mobilitas yang aman, terstandar, serta ramah bagi mahasiswa baru maupun atlet kampus."
-      );
-      utterance.lang = "id-ID";
-      utterance.rate = 0.98;
-      utterance.onend = () => {
-        setIsPlaying(false);
-        setElapsed(0);
-      };
-      window.speechSynthesis.speak(utterance);
+    if (audio.paused || audio.ended) {
+      audio.play().catch(() => {});
+    } else {
+      audio.pause();
     }
   };
 
-  const remaining = Math.max(0, TOTAL_SECONDS - elapsed);
-  const formattedTime = `00:${String(isPlaying ? remaining : TOTAL_SECONDS).padStart(2, "0")}`;
+  const remaining = Math.max(0, duration - currentTime);
+  const displayTime =
+    isPlaying || currentTime > 0
+      ? formatSeconds(remaining)
+      : formatSeconds(duration);
 
   return (
     <div className="flex flex-wrap items-center gap-4 pt-2">
+      <audio
+        ref={audioRef}
+        src="/assets/audio/profil.mp3"
+        preload="metadata"
+        onLoadedMetadata={() => {
+          const audio = audioRef.current;
+          if (audio && Number.isFinite(audio.duration) && audio.duration > 0) {
+            setDuration(Math.round(audio.duration));
+          }
+        }}
+        onTimeUpdate={() => {
+          if (audioRef.current) {
+            setCurrentTime(audioRef.current.currentTime);
+          }
+        }}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onEnded={() => {
+          setIsPlaying(false);
+          setCurrentTime(0);
+          if (audioRef.current) {
+            audioRef.current.currentTime = 0;
+          }
+        }}
+      />
+
       <button
         type="button"
         onClick={handleToggle}
@@ -117,7 +120,7 @@ export default function AudioNarrationButton() {
       </button>
 
       <span className="text-[12px] leading-4 text-[#8c8c8c] tabular-nums">
-        {formattedTime}
+        {displayTime}
       </span>
     </div>
   );
