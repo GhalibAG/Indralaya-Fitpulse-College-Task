@@ -3,13 +3,18 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { TOUR_CHAPTERS } from "@/data/fithubData";
+import {
+  TOUR_CHAPTERS,
+  VIRTUAL_TOUR_POSTER_SRC,
+  VIRTUAL_TOUR_VIDEO_SRC,
+} from "@/data/fithubData";
 
-const TOTAL_DURATION = 25; // 00:25 (5s per chapter)
+const DEFAULT_DURATION = 60; // 01:00
 
 function formatTime(sec: number) {
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
+  const safeSec = Number.isFinite(sec) && sec > 0 ? sec : 0;
+  const m = Math.floor(safeSec / 60);
+  const s = Math.floor(safeSec % 60);
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
@@ -21,10 +26,15 @@ function VirtualTourContent() {
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [duration, setDuration] = useState(DEFAULT_DURATION);
   const [currentTime, setCurrentTime] = useState(
     initialChapterParam ? initialChapter.startSec : 0
   );
+
   const playerContainerRef = useRef<HTMLDivElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const hasAppliedInitialChapterRef = useRef(false);
 
   const activeChapter =
     TOUR_CHAPTERS.find(
@@ -32,29 +42,85 @@ function VirtualTourContent() {
     ) ?? TOUR_CHAPTERS[TOUR_CHAPTERS.length - 1];
 
   useEffect(() => {
-    if (!isPlaying) return;
-    const interval = setInterval(() => {
-      setCurrentTime((prev) => {
-        const next = Number((prev + 0.1).toFixed(1));
-        if (next >= TOTAL_DURATION) {
-          setIsPlaying(false);
-          return 0;
-        }
-        return next;
-      });
-    }, 100);
-    return () => clearInterval(interval);
-  }, [isPlaying]);
+    const handleFullscreenChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !initialChapterParam) return;
+    if (video.readyState >= 1) {
+      video.currentTime = initialChapter.startSec;
+    }
+  }, [initialChapterParam, initialChapter.startSec]);
+
+  const handleLoadedMetadata = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (Number.isFinite(video.duration) && video.duration > 0) {
+      setDuration(Math.round(video.duration));
+    }
+    if (!hasAppliedInitialChapterRef.current && initialChapterParam) {
+      hasAppliedInitialChapterRef.current = true;
+      video.currentTime = initialChapter.startSec;
+    }
+  };
+
+  const handleTogglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused || video.ended) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  };
 
   const handleSelectChapter = (startSec: number) => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.currentTime = startSec;
     setCurrentTime(startSec);
-    setIsPlaying(true);
+    video.play().catch(() => {});
   };
 
   const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
+    const video = videoRef.current;
+    if (!video || duration <= 0) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-    setCurrentTime(Math.round(ratio * TOTAL_DURATION));
+    const targetTime = Number((ratio * duration).toFixed(2));
+    video.currentTime = targetTime;
+    setCurrentTime(targetTime);
+  };
+
+  const handleSeekKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const video = videoRef.current;
+    if (!video || duration <= 0) return;
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      const target = Math.min(duration, video.currentTime + 5);
+      video.currentTime = target;
+      setCurrentTime(target);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      const target = Math.max(0, video.currentTime - 5);
+      video.currentTime = target;
+      setCurrentTime(target);
+    }
+  };
+
+  const handleToggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
   };
 
   const handleFullscreen = () => {
@@ -66,7 +132,8 @@ function VirtualTourContent() {
     }
   };
 
-  const progressPercent = (currentTime / TOTAL_DURATION) * 100;
+  const progressPercent =
+    duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
     <div className="w-full max-w-[1280px] mx-auto px-6 py-12 pb-24 flex flex-col gap-8">
@@ -101,154 +168,231 @@ function VirtualTourContent() {
 
       {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Video Player */}
+        {/* Video Player Column */}
         <section
           aria-label="Pemutar video virtual tour"
           className="lg:col-span-8 flex flex-col gap-4"
         >
           <div
             ref={playerContainerRef}
-            className="relative aspect-video w-full bg-[#141414] border border-[#242424] rounded-[4px] overflow-hidden group"
+            className={
+              isFullscreen
+                ? "flex flex-col justify-between gap-3 w-full h-full bg-[#0a0a0a] p-3 sm:p-4"
+                : "flex flex-col gap-4"
+            }
           >
-            {TOUR_CHAPTERS.map((chapter) => {
-              const isCurrent = chapter.id === activeChapter.id;
-              return (
-                <img
-                  key={chapter.id}
-                  src={chapter.image}
-                  alt={chapter.title}
-                  className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ${
-                    isCurrent ? "opacity-100" : "opacity-0 pointer-events-none"
-                  } ${
-                    isCurrent && isPlaying
-                      ? "animate-ken-burns"
-                      : "group-hover:scale-[1.02]"
-                  }`}
-                />
-              );
-            })}
-            <div className="absolute inset-0 bg-[#0a0a0a]/40 flex items-center justify-center">
-              <button
-                type="button"
-                aria-label={isPlaying ? "Jeda video" : "Putar video"}
-                onClick={() => setIsPlaying((prev) => !prev)}
-                className="size-16 rounded-full bg-[#d4ff00] text-[#0a0a0a] flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110 hover:bg-[#e3ff4d] hover:shadow-[0_0_28px_rgba(212,255,0,0.45)] active:scale-95"
-              >
-                {isPlaying ? (
-                  <svg
-                    width="26"
-                    height="26"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <rect x="6" y="5" width="4" height="14" rx="1" />
-                    <rect x="14" y="5" width="4" height="14" rx="1" />
-                  </svg>
-                ) : (
-                  <svg
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    className="translate-x-0.5"
-                  >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                )}
-              </button>
-            </div>
-
-            {isPlaying && (
-              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-[2px] bg-[#0a0a0a]/80 border border-[#242424] text-[11px] font-semibold tracking-[0.8px] uppercase text-[#d4ff00] flex items-center gap-1.5">
-                <span className="size-1.5 rounded-full bg-[#d4ff00] animate-pulse" />
-                <span>Sedang Diputar · {activeChapter.title}</span>
-              </div>
-            )}
-          </div>
-
-          {/* Custom Control Bar */}
-          <div className="bg-[#141414] border border-[#242424] rounded-[4px] px-4 py-3 flex flex-wrap items-center gap-4">
-            <div className="flex-1 min-w-[192px] flex items-center gap-3">
-              <button
-                type="button"
-                aria-label={isPlaying ? "Jeda" : "Putar"}
-                onClick={() => setIsPlaying((prev) => !prev)}
-                className="p-1 text-[#d4ff00] hover:scale-110 transition-transform cursor-pointer"
-              >
-                {isPlaying ? (
-                  <svg
-                    width="18"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <rect x="6" y="4" width="4" height="16" />
-                    <rect x="14" y="4" width="4" height="16" />
-                  </svg>
-                ) : (
-                  <img
-                    src="/assets/icons/player-play.svg"
-                    alt=""
-                    width={20}
-                    height={14}
-                    className="h-[14px] w-5"
-                  />
-                )}
-              </button>
-
-              <div
-                role="slider"
-                aria-label="Progres video"
-                aria-valuemin={0}
-                aria-valuemax={TOTAL_DURATION}
-                aria-valuenow={currentTime}
-                tabIndex={0}
-                onClick={handleSeek}
-                className="flex-1 h-2 bg-[#242424] rounded-full overflow-hidden cursor-pointer group/bar relative"
-              >
-                <div
-                  className="h-full bg-[#d4ff00] rounded-full transition-all duration-150 group-hover/bar:bg-[#e3ff4d]"
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
-
-              <span className="text-[12px] leading-4 text-[#8c8c8c] tabular-nums shrink-0">
-                {formatTime(currentTime)} / {formatTime(TOTAL_DURATION)}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <button
-                type="button"
-                aria-label={isMuted ? "Aktifkan suara" : "Bisukan suara"}
-                onClick={() => setIsMuted((prev) => !prev)}
-                className={`p-1 transition-opacity cursor-pointer hover:opacity-100 ${
-                  isMuted ? "opacity-40" : "opacity-85"
+            <div
+              className={`relative w-full bg-[#141414] border border-[#242424] rounded-[4px] overflow-hidden group ${
+                isFullscreen ? "flex-1 min-h-0" : "aspect-video"
+              }`}
+            >
+              <video
+                ref={videoRef}
+                poster={VIRTUAL_TOUR_POSTER_SRC}
+                preload="metadata"
+                playsInline
+                onClick={handleTogglePlay}
+                onLoadedMetadata={handleLoadedMetadata}
+                onTimeUpdate={() => {
+                  if (videoRef.current) {
+                    setCurrentTime(videoRef.current.currentTime);
+                  }
+                }}
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+                onEnded={() => setIsPlaying(false)}
+                onVolumeChange={() => {
+                  if (videoRef.current) {
+                    setIsMuted(videoRef.current.muted);
+                  }
+                }}
+                className={`w-full h-full cursor-pointer bg-[#0a0a0a] ${
+                  isFullscreen ? "object-contain" : "object-cover"
                 }`}
               >
-                <img
-                  src="/assets/icons/player-volume.svg"
-                  alt=""
-                  width={18}
-                  height={14}
-                  className="w-[18px] h-[14px]"
-                />
-              </button>
+                <source src={VIRTUAL_TOUR_VIDEO_SRC} type="video/mp4" />
+                Peramban Anda tidak mendukung pemutaran video HTML5.
+              </video>
 
-              <button
-                type="button"
-                aria-label="Layar penuh"
-                onClick={handleFullscreen}
-                className="p-1 opacity-85 hover:opacity-100 hover:scale-110 transition-all cursor-pointer"
+              {/* Center Play/Pause Overlay */}
+              <div
+                className={`absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-200 ${
+                  isPlaying
+                    ? "opacity-0 group-hover:opacity-100 bg-[#0a0a0a]/20"
+                    : "opacity-100 bg-[#0a0a0a]/35"
+                }`}
               >
-                <img
-                  src="/assets/icons/player-fullscreen.svg"
-                  alt=""
-                  width={18}
-                  height={14}
-                  className="w-[18px] h-[14px]"
-                />
-              </button>
+                <button
+                  type="button"
+                  aria-label={isPlaying ? "Jeda video" : "Putar video"}
+                  onClick={handleTogglePlay}
+                  className="pointer-events-auto size-16 rounded-full bg-[#d4ff00] text-[#0a0a0a] flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-110 hover:bg-[#e3ff4d] hover:shadow-[0_0_28px_rgba(212,255,0,0.45)] active:scale-95"
+                >
+                  {isPlaying ? (
+                    <svg
+                      width="26"
+                      height="26"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <rect x="6" y="5" width="4" height="14" rx="1" />
+                      <rect x="14" y="5" width="4" height="14" rx="1" />
+                    </svg>
+                  ) : (
+                    <svg
+                      width="28"
+                      height="28"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      className="translate-x-0.5"
+                    >
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  )}
+                </button>
+              </div>
+
+              {isPlaying && (
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-[2px] bg-[#0a0a0a]/80 border border-[#242424] text-[11px] font-semibold tracking-[0.8px] uppercase text-[#d4ff00] flex items-center gap-1.5 pointer-events-none">
+                  <span className="size-1.5 rounded-full bg-[#d4ff00] animate-pulse" />
+                  <span>Sedang Diputar · {activeChapter.title}</span>
+                </div>
+              )}
+            </div>
+
+            {/* Custom Control Bar */}
+            <div className="bg-[#141414] border border-[#242424] rounded-[4px] px-4 py-3 flex flex-wrap items-center gap-4 shrink-0">
+              <div className="flex-1 min-w-[192px] flex items-center gap-3">
+                <button
+                  type="button"
+                  aria-label={isPlaying ? "Jeda" : "Putar"}
+                  onClick={handleTogglePlay}
+                  className="p-1 text-[#d4ff00] hover:scale-110 transition-transform cursor-pointer"
+                >
+                  {isPlaying ? (
+                    <svg
+                      width="18"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <rect x="6" y="4" width="4" height="16" />
+                      <rect x="14" y="4" width="4" height="16" />
+                    </svg>
+                  ) : (
+                    <img
+                      src="/assets/icons/player-play.svg"
+                      alt=""
+                      width={20}
+                      height={14}
+                      className="h-[14px] w-5"
+                    />
+                  )}
+                </button>
+
+                <div
+                  role="slider"
+                  aria-label="Progres video"
+                  aria-valuemin={0}
+                  aria-valuemax={duration}
+                  aria-valuenow={Math.round(currentTime)}
+                  tabIndex={0}
+                  onClick={handleSeek}
+                  onKeyDown={handleSeekKeyDown}
+                  className="flex-1 h-2 bg-[#242424] rounded-full overflow-hidden cursor-pointer group/bar relative"
+                >
+                  <div
+                    className="h-full bg-[#d4ff00] rounded-full transition-all duration-150 group-hover/bar:bg-[#e3ff4d]"
+                    style={{ width: `${progressPercent}%` }}
+                  />
+                </div>
+
+                <span className="text-[12px] leading-4 text-[#8c8c8c] tabular-nums shrink-0">
+                  {formatTime(currentTime)} / {formatTime(duration)}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  aria-label={isMuted ? "Aktifkan suara" : "Bisukan suara"}
+                  aria-pressed={isMuted}
+                  title={isMuted ? "Suara dibisukan (klik untuk aktifkan)" : "Bisukan suara"}
+                  onClick={handleToggleMute}
+                  className={`relative p-1 transition-opacity cursor-pointer hover:opacity-100 flex items-center gap-1 ${
+                    isMuted ? "opacity-90 text-[#ff6b6b]" : "opacity-85 text-white"
+                  }`}
+                >
+                  <img
+                    src="/assets/icons/player-volume.svg"
+                    alt=""
+                    width={18}
+                    height={14}
+                    className={`w-[18px] h-[14px] ${isMuted ? "opacity-40" : ""}`}
+                  />
+                  {isMuted && (
+                    <svg
+                      width="18"
+                      height="14"
+                      viewBox="0 0 18 14"
+                      fill="none"
+                      aria-hidden="true"
+                      className="absolute inset-0 m-auto text-[#ff6b6b]"
+                    >
+                      <line
+                        x1="2"
+                        y1="12"
+                        x2="16"
+                        y2="2"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  aria-label={isFullscreen ? "Keluar dari layar penuh" : "Layar penuh"}
+                  aria-pressed={isFullscreen}
+                  title={isFullscreen ? "Keluar dari layar penuh" : "Layar penuh"}
+                  onClick={handleFullscreen}
+                  className="p-1 opacity-85 hover:opacity-100 hover:scale-110 transition-all cursor-pointer flex items-center gap-1.5 text-[#d4ff00]"
+                >
+                  {isFullscreen ? (
+                    <>
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <polyline points="4 14 10 14 10 20" />
+                        <polyline points="20 10 14 10 14 4" />
+                        <line x1="14" y1="10" x2="21" y2="3" />
+                        <line x1="3" y1="21" x2="10" y2="14" />
+                      </svg>
+                      <span className="text-[12px] leading-4 font-semibold">
+                        Keluar
+                      </span>
+                    </>
+                  ) : (
+                    <img
+                      src="/assets/icons/player-fullscreen.svg"
+                      alt=""
+                      width={18}
+                      height={14}
+                      className="w-[18px] h-[14px]"
+                    />
+                  )}
+                </button>
+              </div>
             </div>
           </div>
 

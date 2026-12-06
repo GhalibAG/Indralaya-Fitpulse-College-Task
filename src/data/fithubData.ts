@@ -141,14 +141,17 @@ export const ZONES: ZoneItem[] = [
   },
 ];
 
+export const VIRTUAL_TOUR_VIDEO_SRC = "/assets/videos/virtual-tour.mp4";
+export const VIRTUAL_TOUR_POSTER_SRC = "/assets/images/virtual-tour-preview.png";
+
 export const TOUR_CHAPTERS: TourChapter[] = [
   {
     id: "01",
     number: "01",
     title: "01 Pintu Masuk",
-    timeRange: "00:00 – 00:05",
+    timeRange: "00:00 – 00:07",
     startSec: 0,
-    endSec: 5,
+    endSec: 7,
     caption:
       "01 Pintu Masuk — Pindai kartu mahasiswa di meja resepsionis untuk akses cepat dan peminjaman loker harian.",
     image: "/assets/images/virtual-tour-preview.png",
@@ -157,9 +160,9 @@ export const TOUR_CHAPTERS: TourChapter[] = [
     id: "02",
     number: "02",
     title: "02 Beban Bebas",
-    timeRange: "00:05 – 00:10",
-    startSec: 5,
-    endSec: 10,
+    timeRange: "00:07 – 00:23",
+    startSec: 7,
+    endSec: 23,
     caption:
       "02 Beban Bebas — Area dumbbell 2–40 kg, barbell Olimpiade, dan power rack dengan lantai karet peredam benturan.",
     image: "/assets/images/zone-freeweights.png",
@@ -168,9 +171,9 @@ export const TOUR_CHAPTERS: TourChapter[] = [
     id: "03",
     number: "03",
     title: "03 Kardio",
-    timeRange: "00:10 – 00:15",
-    startSec: 10,
-    endSec: 15,
+    timeRange: "00:23 – 00:38",
+    startSec: 23,
+    endSec: 38,
     caption:
       "03 Kardio — Deretan treadmill elektrik, sepeda statis, dan rowing machine menghadap jendela sirkulasi udara.",
     image: "/assets/images/eq-treadmill.jpg",
@@ -179,9 +182,9 @@ export const TOUR_CHAPTERS: TourChapter[] = [
     id: "04",
     number: "04",
     title: "04 Stretching",
-    timeRange: "00:15 – 00:20",
-    startSec: 15,
-    endSec: 20,
+    timeRange: "00:38 – 00:49",
+    startSec: 38,
+    endSec: 49,
     caption:
       "04 Stretching — Zona matras, mobilitas sendi, dan latihan inti tubuh sebelum maupun sesudah sesi utama.",
     image: "/assets/images/zone-stretching.jpg",
@@ -190,9 +193,9 @@ export const TOUR_CHAPTERS: TourChapter[] = [
     id: "05",
     number: "05",
     title: "05 Ruang Ganti",
-    timeRange: "00:20 – 00:25",
-    startSec: 20,
-    endSec: 25,
+    timeRange: "00:49 – 01:00",
+    startSec: 49,
+    endSec: 60,
     caption:
       "05 Ruang Ganti — Loker harian berkunci, bilik bilas bersih, serta stasiun pengisian botol air minum gratis.",
     image: "/assets/images/tour-locker-room.jpg",
